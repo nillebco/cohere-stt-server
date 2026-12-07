@@ -1,0 +1,20 @@
+[project]
+name = "cohere-stt-server"
+version = "0.1.0"
+description = "Local OpenAI-compatible /v1/audio/transcriptions server for Cohere Transcribe 2 on Apple silicon"
+requires-python = ">=3.12"
+dependencies = [
+    # cohere_asr_v2 is only on transformers main until the next release.
+    "transformers[torch,audio] @ git+https://github.com/huggingface/transformers@4d3c8dcf9064055d92f5ff36b6b5e25706cb79c0",
+    "accelerate",
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+    "numpy",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[tool.uv]
+package = false
